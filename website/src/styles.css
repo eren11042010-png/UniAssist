@@ -1305,6 +1305,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+.keyboard-open .assistant-messages {
+  max-height: 36vh;
+}
+
+.keyboard-open .app-header,
+.keyboard-open .site-header {
+  position: relative;
+}
+
+@media (max-width:760px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .assistant-composer,
+  .bottom-nav {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   [data-reveal]{opacity:1!important;transform:none!important}

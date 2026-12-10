@@ -77,3 +77,25 @@ test("manifest and download experience expose install status support", () => {
   assert.match(installState, /beforeinstallprompt/);
   assert.match(installState, /appinstalled/);
 });
+
+test("existing website is configured for Capacitor Android", () => {
+  const config = JSON.parse(
+    fs.readFileSync(path.join(websiteDir, "capacitor.config.json"), "utf8")
+  );
+  assert.equal(config.appName, "UniAssist");
+  assert.equal(config.appId, "com.uniassist.app");
+  assert.equal(config.webDir, "dist");
+
+  const androidManifest = fs.readFileSync(
+    path.join(websiteDir, "android", "app", "src", "main", "AndroidManifest.xml"),
+    "utf8"
+  );
+  assert.match(androidManifest, /android\.permission\.INTERNET/);
+
+  const appBuild = fs.readFileSync(
+    path.join(websiteDir, "android", "app", "build.gradle"),
+    "utf8"
+  );
+  assert.match(appBuild, /namespace\s*=\s*"com\.uniassist\.app"/);
+  assert.match(appBuild, /applicationId\s*"com\.uniassist\.app"/);
+});

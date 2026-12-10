@@ -2,6 +2,9 @@ function resolveApiUrl(explicitUrl) {
   if (explicitUrl) return explicitUrl.replace(/\/+$/, "");
   const configured = import.meta.env?.VITE_UNIASSIST_API_URL;
   if (configured) return configured.replace(/\/+$/, "");
+  if (typeof window !== "undefined" && window.Capacitor?.isNativePlatform?.()) {
+    return "https://uniassist-backend-icxo.onrender.com";
+  }
   if (typeof window !== "undefined" && window.location.protocol === "https:") {
     return "";
   }

@@ -4,3 +4,9 @@
 !.env.local.example
 node_modules/
 dist/
+android/.gradle/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
+keystore.properties

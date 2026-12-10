@@ -1,0 +1,14 @@
+{
+  "appId": "com.uniassist.app",
+  "appName": "UniAssist",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#050914",
+    "captureInput": true
+  }
+}
