@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniAssist</title>
+  <style>
+    *{box-sizing:border-box} body{width:290px;margin:0;padding:18px;font-family:system-ui,Segoe UI,sans-serif;background:#151a25;color:#f4f6fb}
+    h2{margin:0 0 6px;font-size:19px} p{font-size:12px;line-height:1.5;color:#a4afc2;margin:0 0 14px}
+    button{width:100%;border:0;border-radius:10px;padding:12px;background:linear-gradient(135deg,#3867e8,#8758dc);color:white;font-weight:600;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait} #status{margin-top:12px;min-height:34px;font-size:12px;line-height:1.45;color:#a4afc2}
+  </style>
+</head>
+<body>
+  <h2>✦ UniAssist</h2>
+  <p>इस वेबसाइट पर सहायक खोलने के लिए नीचे बटन दबाएँ।</p>
+  <button id="open">इस पेज पर UniAssist खोलें</button>
+  <div id="status" role="status">तैयार है।</div>
+  <script src="popup.js"></script>
+</body>
+</html>

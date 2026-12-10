@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const testDir = path.dirname(fileURLToPath(import.meta.url));
+const websiteDir = path.resolve(testDir, "..");
+const publicDir = path.join(websiteDir, "public");
+
+test("PWA manifest is standalone and correctly named", () => {
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(publicDir, "manifest.webmanifest"), "utf8")
+  );
+  assert.equal(manifest.name, "UniAssist");
+  assert.equal(manifest.short_name, "UniAssist");
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.start_url, "/assistant");
+  assert.equal(manifest.theme_color, "#050914");
+  assert.ok(manifest.icons.length >= 3);
+});
+
+test("PWA offline fallback and icons exist", () => {
+  assert.equal(fs.existsSync(path.join(publicDir, "offline.html")), true);
+  assert.equal(fs.existsSync(path.join(publicDir, "icons", "icon-192.svg")), true);
+  assert.equal(fs.existsSync(path.join(publicDir, "icons", "icon-512.svg")), true);
+  assert.equal(fs.existsSync(path.join(publicDir, "icons", "icon-maskable-512.svg")), true);
+});
+
+test("service worker excludes private API routes from cache", () => {
+  const serviceWorker = fs.readFileSync(path.join(publicDir, "sw.js"), "utf8");
+  assert.match(serviceWorker, /request\.method !== "GET"/);
+  assert.match(serviceWorker, /\/chat/);
+  assert.match(serviceWorker, /\/plan/);
+  assert.match(serviceWorker, /\/vision/);
+  assert.match(serviceWorker, /offline\.html/);
+});
+
+test("main app registers the service worker only in production", () => {
+  const main = fs.readFileSync(path.join(websiteDir, "src", "main.jsx"), "utf8");
+  assert.match(main, /navigator\.serviceWorker\.register\("\/sw\.js"\)/);
+  assert.match(main, /import\.meta\.env\.PROD/);
+});

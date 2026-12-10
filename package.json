@@ -1,0 +1,21 @@
+{
+  "name": "uniassist",
+  "version": "1.0.0",
+  "description": "यह एक शुरुआती UI प्रोटोटाइप है। इसमें Floating Button, Sidebar, Adaptive Theme और पेज के सीमित टेक्स्ट पर आधारित डेमो जवाब हैं।",
+  "main": "background.js",
+  "scripts": {
+    "test": "node --test tests/scanner-v2.test.js",
+    "build:avatar": "esbuild avatar-viewer-src.js --bundle --format=iife --platform=browser --target=chrome120 --outfile=avatar-viewer.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.6.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

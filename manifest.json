@@ -1,0 +1,39 @@
+
+{
+  "manifest_version": 3,
+  "name": "UniAssist",
+  "version": "0.2.1",
+  "description": "A universal AI assistant for websites.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3000/*"
+  ],
+  "action": {
+    "default_title": "Open UniAssist",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "web_accessible_resources": [
+  {
+    "resources": [
+      "styles.css",
+      "assets/avatar.vrm"
+    ],
+    "matches": [
+      "http://*/*",
+      "https://*/*"
+    ]
+  }
+]
+}
