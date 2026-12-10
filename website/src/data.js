@@ -201,7 +201,7 @@ export const faqs = [
   {
     category: "Accounts",
     question: "Are Login and Signup available?",
-    answer: "Not yet. Account authentication is paused and will be enabled in a later release."
+    answer: "Yes. Supabase login, signup and password reset are available when Supabase environment values are configured."
   },
   {
     category: "Plugins",

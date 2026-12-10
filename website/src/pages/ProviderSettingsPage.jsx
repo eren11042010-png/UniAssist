@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import {
   clearProviderApiKey,
@@ -98,6 +99,7 @@ export default function ProviderSettingsPage() {
         </div>
         <div className="provider-actions">
           <button className="button button-primary" type="submit">Save settings</button>
+          <Link className="button button-secondary" to="/tutorial">Replay tutorial</Link>
           <button
             className="button button-secondary"
             type="button"

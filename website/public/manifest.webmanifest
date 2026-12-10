@@ -4,6 +4,7 @@
   "description": "One intelligent assistant for websites and digital tasks.",
   "start_url": "/assistant",
   "scope": "/",
+  "id": "/assistant",
   "display": "standalone",
   "background_color": "#050914",
   "theme_color": "#050914",

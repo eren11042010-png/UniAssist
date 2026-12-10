@@ -5,6 +5,13 @@ import { useAuth } from "./auth/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AssistantPage from "./pages/AssistantPage";
 import ProviderSettingsPage from "./pages/ProviderSettingsPage";
+import WelcomePage from "./pages/WelcomePage";
+import OnboardingWizard from "./pages/OnboardingWizard";
+import TutorialPage from "./pages/TutorialPage";
+import HelpCenterPage from "./pages/HelpCenterPage";
+import GettingStartedPage from "./pages/GettingStartedPage";
+import { getOnboardingProgress } from "./lib/onboarding";
+import AppInstallStatus from "./components/AppInstallStatus";
 
 function useScrollReveal(pathname) {
   useEffect(() => {
@@ -102,6 +109,7 @@ function Header() {
           <NavLink to="/download">Download</NavLink>
           <NavLink to="/faq">FAQ</NavLink>
           <NavLink to="/assistant">Assistant</NavLink>
+          <NavLink to="/help">Help</NavLink>
         </nav>
         <div className="nav-actions">
           <PwaInstallButton />
@@ -314,7 +322,7 @@ function HomePage() {
         </div>
         <div className="steps">
           {[
-            ["01", "Install", "Add UniAssist to Chrome and keep the local assistant backend running."],
+            ["01", "Install", "Open the browser app or install UniAssist as a PWA on Android or Windows."],
             ["02", "Open", "Launch UniAssist on a supported website with the extension popup."],
             ["03", "Interact", "Chat, speak, scan the page or request a permission-based action."]
           ].map(([number, title, text]) => (
@@ -519,60 +527,59 @@ function DownloadPage() {
   return (
     <main>
       <PageHero
-        eyebrow="CHROME EXTENSION"
-        title="Bring UniAssist to every website."
-        text="Package and publish the extension to enable this download flow."
+        eyebrow="GET UNIASSIST"
+        title="Get UniAssist on every device."
+        text="Open the browser app now, install it on Android or Windows, or use the Chrome extension for supported websites."
       />
       <section className="download section-shell">
         <div className="download-card">
           <div className="download-icon">U<span>✦</span></div>
           <div>
-            <span className="download-kicker">UNIASSIST FOR CHROME</span>
-            <h2>UniAssist Extension</h2>
-            <p>Version 0.2.1 · Developer build</p>
+            <span className="download-kicker">UNIASSIST UNIVERSAL APP</span>
+            <h2>UniAssist Browser / PWA</h2>
+            <p>Available now · Desktop and Android</p>
           </div>
-          <button className="button button-primary" type="button" disabled>
-            Download not available <span>—</span>
-          </button>
+          <Link className="button button-primary" to="/assistant">Open UniAssist <span>→</span></Link>
         </div>
         <div className="download-notice" role="status">
-          <strong>Publication required</strong>
-          <p>
-            This is a developer build reference. No Chrome Web Store listing or signed production package is currently connected.
-          </p>
+          <strong>Installation status</strong>
+          <AppInstallStatus />
         </div>
         <div className="download-spec-grid">
           <article>
-            <span>Platform</span>
-            <strong>Google Chrome</strong>
-            <p>Windows 11 and other supported Chrome desktop environments.</p>
+            <span>Android</span>
+            <strong>PWA install</strong>
+            <p>Open in Android Chrome, use the Install app banner or Add to Home screen.</p>
           </article>
           <article>
-            <span>Current build</span>
-            <strong>v0.2.1</strong>
-            <p>Developer build. Not published or production-signed.</p>
+            <span>Windows</span>
+            <strong>PWA install</strong>
+            <p>Open in Chrome or Edge, then choose Install app from the browser menu.</p>
           </article>
           <article>
-            <span>Requirements</span>
-            <strong>Local backend</strong>
-            <p>AI features require the existing local UniAssist Express backend.</p>
+            <span>Native packages</span>
+            <strong>Coming soon</strong>
+            <p>Signed APK and EXE downloads are not available yet. No fake download links are used.</p>
           </article>
         </div>
         <div className="install-grid">
           <article>
             <span>01</span>
-            <h3>Package</h3>
-            <p>A signed production ZIP must be prepared from the Chrome extension folder.</p>
+            <h3>Android Chrome</h3>
+            <p>Open this HTTPS website, choose Install app or Add to Home screen, then launch UniAssist.</p>
+            <AppInstallStatus compact />
           </article>
           <article>
             <span>02</span>
-            <h3>Publish</h3>
-            <p>Upload the package through the Chrome Web Store developer dashboard.</p>
+            <h3>Windows Chrome / Edge</h3>
+            <p>Open the browser menu and choose Install UniAssist. The app will open as a standalone window.</p>
+            <AppInstallStatus compact />
           </article>
           <article>
             <span>03</span>
-            <h3>Install</h3>
-            <p>Users open Chrome Extensions, enable Developer mode and load the unpacked build during testing.</p>
+            <h3>Chrome Extension</h3>
+            <p>Developer testing remains available through chrome://extensions and Load unpacked.</p>
+            <strong className="download-status-label">Coming soon to Web Store</strong>
           </article>
         </div>
       </section>
@@ -1216,12 +1223,31 @@ function NotFoundPage() {
 
 export default function App() {
   const location = useLocation();
+  const navigate = useNavigate();
   useScrollReveal(location.pathname);
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  const isStandalonePage = ["/login", "/signup", "/forgot-password", "/reset-password", "/accounts"].includes(location.pathname);
+  useEffect(() => {
+    if (
+      location.pathname === "/" &&
+      !getOnboardingProgress().completed
+    ) {
+      navigate("/welcome", { replace: true });
+    }
+  }, [location.pathname, navigate]);
+
+  const isStandalonePage = [
+    "/login",
+    "/signup",
+    "/forgot-password",
+    "/reset-password",
+    "/accounts",
+    "/welcome",
+    "/onboarding",
+    "/tutorial"
+  ].includes(location.pathname);
 
   return (
     <>
@@ -1239,6 +1265,11 @@ export default function App() {
         <Route path="/contact" element={<InformationPage mode="Contact" />} />
         <Route path="/assistant" element={<AssistantPage />} />
         <Route path="/settings" element={<ProviderSettingsPage />} />
+        <Route path="/welcome" element={<WelcomePage />} />
+        <Route path="/onboarding" element={<OnboardingWizard />} />
+        <Route path="/tutorial" element={<TutorialPage />} />
+        <Route path="/help" element={<HelpCenterPage />} />
+        <Route path="/getting-started" element={<GettingStartedPage />} />
         <Route path="/accounts" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
         <Route path="/login" element={<AuthForm mode="login" />} />
         <Route path="/signup" element={<AuthForm mode="signup" />} />

@@ -41,3 +41,39 @@ test("main app registers the service worker only in production", () => {
   assert.match(main, /navigator\.serviceWorker\.register\("\/sw\.js"\)/);
   assert.match(main, /import\.meta\.env\.PROD/);
 });
+
+test("onboarding, tutorial and help routes are registered", () => {
+  const app = fs.readFileSync(path.join(websiteDir, "src", "App.jsx"), "utf8");
+  assert.match(app, /\/welcome/);
+  assert.match(app, /\/onboarding/);
+  assert.match(app, /\/tutorial/);
+  assert.match(app, /\/help/);
+  assert.match(app, /\/getting-started/);
+});
+
+test("onboarding and help implementation files exist", () => {
+  assert.equal(fs.existsSync(path.join(websiteDir, "src", "pages", "WelcomePage.jsx")), true);
+  assert.equal(fs.existsSync(path.join(websiteDir, "src", "pages", "OnboardingWizard.jsx")), true);
+  assert.equal(fs.existsSync(path.join(websiteDir, "src", "pages", "TutorialPage.jsx")), true);
+  assert.equal(fs.existsSync(path.join(websiteDir, "src", "pages", "HelpCenterPage.jsx")), true);
+  assert.equal(fs.existsSync(path.join(websiteDir, "src", "pages", "GettingStartedPage.jsx")), true);
+});
+
+test("manifest and download experience expose install status support", () => {
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(publicDir, "manifest.webmanifest"), "utf8")
+  );
+  assert.equal(manifest.id, "/assistant");
+  assert.equal(manifest.display, "standalone");
+
+  const app = fs.readFileSync(path.join(websiteDir, "src", "App.jsx"), "utf8");
+  assert.match(app, /Get UniAssist/);
+  assert.match(app, /Coming soon/);
+
+  const installState = fs.readFileSync(
+    path.join(websiteDir, "src", "lib", "installState.js"),
+    "utf8"
+  );
+  assert.match(installState, /beforeinstallprompt/);
+  assert.match(installState, /appinstalled/);
+});

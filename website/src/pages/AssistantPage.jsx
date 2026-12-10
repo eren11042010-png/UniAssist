@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getProviderApiKey, getProviderPreferences } from "../lib/providerSettings";
 import { sendChatRequest, sendPlanRequest, sendVisionRequest } from "../lib/uniassistApi";
@@ -17,6 +17,15 @@ export default function AssistantPage() {
   const [error, setError] = useState("");
   const [lastSubmitted, setLastSubmitted] = useState("");
   const fileInputRef = useRef(null);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    function handleOrientation() {
+      if (window.innerHeight > window.innerWidth) setSidebarOpen(false);
+    }
+    window.addEventListener("resize", handleOrientation);
+    return () => window.removeEventListener("resize", handleOrientation);
+  }, []);
 
   async function submit(event, submittedOverride) {
     event.preventDefault();
@@ -105,11 +114,21 @@ export default function AssistantPage() {
           <div className="eyebrow"><span /> UNIASSIST BRAIN</div>
           <h1>Ask. Understand. Plan.</h1>
         </div>
-        <Link className="button button-secondary" to="/settings">Provider settings</Link>
+        <div className="assistant-head-actions">
+          <button
+            type="button"
+            className="assistant-panel-toggle"
+            onClick={() => setSidebarOpen(value => !value)}
+            aria-expanded={sidebarOpen}
+          >
+            Options
+          </button>
+          <Link className="button button-secondary" to="/settings">Provider settings</Link>
+        </div>
       </section>
 
       <section className="assistant-layout">
-        <aside className="assistant-sidebar">
+        <aside className={sidebarOpen ? "assistant-sidebar open" : "assistant-sidebar"}>
           <span className="dashboard-label">MODE</span>
           <div className="assistant-modes" role="group" aria-label="Assistant mode">
             {[
